@@ -9,6 +9,6 @@ public class YouTubeDownloadResult
     public int FailedVideos { get; set; }
     public TimeSpan Duration { get; set; }
     public string LastDownloadedSong { get; set; } = string.Empty;
-    public List<string> Errors { get; set; } = new();
+    public List<string> Errors { get; set; } = [];
 }
 

@@ -9,7 +9,7 @@ public class VideoCompressionResult
     public int SkippedVideos { get; set; }
     public int FailedVideos { get; set; }
     public TimeSpan Duration { get; set; }
-    public List<string> SkippedFileNames { get; set; } = new();
-    public List<string> Errors { get; set; } = new();
+    public List<string> SkippedFileNames { get; set; } = [];
+    public List<string> Errors { get; set; } = [];
 }
 

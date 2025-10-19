@@ -11,7 +11,7 @@ public class AppSettings
         "settings.json");
 
     public string LastDownloadedSong { get; set; } = "No downloads yet";
-    public List<string> CachedArtists { get; set; } = new();
+    public List<string> CachedArtists { get; set; } = [];
     public int ReferenceFileCount { get; set; } = 0;
 
     public static AppSettings Load()

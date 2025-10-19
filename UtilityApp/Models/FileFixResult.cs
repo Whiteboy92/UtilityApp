@@ -8,7 +8,7 @@ public class FileFixResult
     public int FixedFiles { get; set; }
     public int SkippedFiles { get; set; }
     public TimeSpan Duration { get; set; }
-    public List<string> SkippedFileNames { get; set; } = new();
-    public List<string> Errors { get; set; } = new();
+    public List<string> SkippedFileNames { get; set; } = [];
+    public List<string> Errors { get; set; } = [];
 }
 

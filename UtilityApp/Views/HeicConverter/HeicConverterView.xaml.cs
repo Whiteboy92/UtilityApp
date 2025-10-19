@@ -1,4 +1,3 @@
-using System.Windows.Controls;
 using System.Windows;
 using UtilityApp.Services;
 using UtilityApp.Utils;
@@ -6,7 +5,7 @@ using UtilityApp.Models;
 
 namespace UtilityApp.Views.HeicConverter;
 
-public partial class HeicConverterView : System.Windows.Controls.UserControl
+public partial class HeicConverterView
 {
     private readonly HeicConverterService heicConverterService;
 

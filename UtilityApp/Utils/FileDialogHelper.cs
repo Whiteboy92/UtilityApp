@@ -1,5 +1,3 @@
-using Microsoft.Win32;
-
 namespace UtilityApp.Utils;
 
 public static class FileDialogHelper

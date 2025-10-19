@@ -1,13 +1,10 @@
-using System.Windows;
-
 namespace UtilityApp.Utils;
 
 public static class FolderDialogHelper
 {
     public static string? SelectFolder(string title = "Select Folder")
     {
-        // Using WPF's built-in folder selection
-        var dialog = new System.Windows.Forms.FolderBrowserDialog
+        var dialog = new FolderBrowserDialog
         {
             Description = title,
             UseDescriptionForTitle = true,
@@ -16,7 +13,7 @@ public static class FolderDialogHelper
 
         try
         {
-            return dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK ? dialog.SelectedPath : null;
+            return dialog.ShowDialog() == DialogResult.OK ? dialog.SelectedPath : null;
         }
         finally
         {

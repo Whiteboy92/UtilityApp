@@ -1,9 +1,8 @@
 using System.Windows;
-using System.Windows.Controls;
 
 namespace UtilityApp.Views.CustomTitleBar;
 
-public partial class CustomTitleBar : System.Windows.Controls.UserControl
+public partial class CustomTitleBar
 {
     public CustomTitleBar()
     {

@@ -1,11 +1,10 @@
-using System.Windows.Controls;
 using System.Windows;
 using UtilityApp.Utils;
 using System.IO;
 
 namespace UtilityApp.Views.MoveFixedFiles;
 
-public partial class MoveFixedFilesView : System.Windows.Controls.UserControl
+public partial class MoveFixedFilesView
 {
     private const string SourceFolder = @"C:\Whiteboy\Playlist";
     private const string DestinationFolder = @"C:\Whiteboy\Admin\Music Mp3";
@@ -52,7 +51,7 @@ public partial class MoveFixedFilesView : System.Windows.Controls.UserControl
             // Move files with progress tracking
             int movedCount = 0;
             int totalFiles = mp3Files.Length;
-            List<string> errors = new List<string>();
+            List<string> errors = [];
 
             await Task.Run(() =>
             {

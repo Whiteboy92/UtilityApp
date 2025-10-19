@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UtilityApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+644bfbd84289ee51e639018abc1b8780cf56e2e4")]
 [assembly: System.Reflection.AssemblyProductAttribute("UtilityApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UtilityApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

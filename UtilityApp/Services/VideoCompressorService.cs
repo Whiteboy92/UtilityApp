@@ -55,7 +55,7 @@ public class VideoCompressorService
 
             var outputPath = Path.Combine(Path.GetDirectoryName(filePath)!, $"{fileName} - compressed.mp4");
 
-            if (System.IO.File.Exists(outputPath))
+            if (File.Exists(outputPath))
             {
                 result.Success = false;
                 result.Message = "Compressed version already exists.";
@@ -112,8 +112,8 @@ public class VideoCompressorService
                     Path.GetDirectoryName(filePath)!, 
                     $"{fileName} - temp.mp4");
 
-                if (System.IO.File.Exists(tempOutput))
-                    System.IO.File.Delete(tempOutput);
+                if (File.Exists(tempOutput))
+                    File.Delete(tempOutput);
 
                 await CompressVideoAsync(filePath, tempOutput, newWidth, newHeight, 28, cancellationToken);
 
@@ -124,15 +124,15 @@ public class VideoCompressorService
 
                 if (outputInfo.Length < TenMb)
                 {
-                    if (System.IO.File.Exists(outputPath))
-                        System.IO.File.Delete(outputPath);
-                    System.IO.File.Move(tempOutput, outputPath);
+                    if (File.Exists(outputPath))
+                        File.Delete(outputPath);
+                    File.Move(tempOutput, outputPath);
                     finalOutputPath = outputPath;
                     break;
                 }
 
-                if (System.IO.File.Exists(tempOutput))
-                    System.IO.File.Delete(tempOutput);
+                if (File.Exists(tempOutput))
+                    File.Delete(tempOutput);
                     
                 currentWidth = newWidth;
                 currentHeight = newHeight;
@@ -189,7 +189,7 @@ public class VideoCompressorService
             {
                 if (!Directory.Exists(folderPath))
                 {
-                    return Array.Empty<string>();
+                    return [];
                 }
                 return Directory.GetFiles(folderPath, "*.mp4", SearchOption.TopDirectoryOnly);
             }, cancellationToken);
@@ -238,7 +238,7 @@ public class VideoCompressorService
 
                     var outputPath = Path.Combine(Path.GetDirectoryName(filePath)!, $"{fileName} - compressed.mp4");
                     
-                    if (System.IO.File.Exists(outputPath))
+                    if (File.Exists(outputPath))
                     {
                         skippedFiles.Add($"{fileName} (compressed version already exists)");
                         Interlocked.Increment(ref skippedCount);

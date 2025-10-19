@@ -8,5 +8,5 @@ public class ConversionResult
     public int FilesConverted { get; set; }
     public int FilesFailed { get; set; }
     public TimeSpan Duration { get; set; }
-    public List<string> Errors { get; set; } = new();
+    public List<string> Errors { get; set; } = [];
 }

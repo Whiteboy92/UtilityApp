@@ -6,10 +6,10 @@ namespace UtilityApp.Utils;
 
 public static class MessageBoxHelper
 {
-    private static readonly SolidColorBrush BackgroundBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20));
-    private static readonly SolidColorBrush TitleBarBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0x00, 0x00));
-    private static readonly SolidColorBrush TextBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE0, 0xE0, 0xE0));
-    private static readonly SolidColorBrush BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0x33, 0x33, 0x33));
+    private static readonly SolidColorBrush BackgroundBrush = new(System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20));
+    private static readonly SolidColorBrush TitleBarBrush = new(System.Windows.Media.Color.FromRgb(0x00, 0x00, 0x00));
+    private static readonly SolidColorBrush TextBrush = new(System.Windows.Media.Color.FromRgb(0xE0, 0xE0, 0xE0));
+    private static readonly SolidColorBrush BorderBrush = new(System.Windows.Media.Color.FromRgb(0x33, 0x33, 0x33));
 
     public static void ShowSuccess(string message, string title = "Success")
     {

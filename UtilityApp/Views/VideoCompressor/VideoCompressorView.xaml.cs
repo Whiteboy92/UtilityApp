@@ -1,4 +1,3 @@
-using System.Windows.Controls;
 using System.Windows;
 using UtilityApp.Services;
 using UtilityApp.Utils;
@@ -6,7 +5,7 @@ using UtilityApp.Models;
 
 namespace UtilityApp.Views.VideoCompressor;
 
-public partial class VideoCompressorView : System.Windows.Controls.UserControl
+public partial class VideoCompressorView
 {
     private readonly VideoCompressorService videoCompressorService;
     private CancellationTokenSource? cancellationTokenSource;
@@ -24,12 +23,12 @@ public partial class VideoCompressorView : System.Windows.Controls.UserControl
 
     private async void OnCompressVideoButtonClick(object sender, RoutedEventArgs e)
     {
-        CompressVideoButton.IsEnabled = false;
-        CompressVideoButton.Content = "Compressing...";
-        CompressionProgressBar.Value = 0;
-        
         try
         {
+            CompressVideoButton.IsEnabled = false;
+            CompressVideoButton.Content = "Compressing...";
+            CompressionProgressBar.Value = 0;
+        
             var selectedFile = FileDialogHelper.SelectFile("Select MP4 video to compress", "MP4 Videos|*.mp4");
             if (string.IsNullOrEmpty(selectedFile))
             {
@@ -45,17 +44,17 @@ public partial class VideoCompressorView : System.Windows.Controls.UserControl
         }
         catch (OperationCanceledException)
         {
-            // User cancelled - no message needed
         }
         catch (Exception ex)
         {
-            MessageBoxHelper.ShowError($"An unexpected error occurred: {ex.Message}\n\nStack trace:\n{ex.StackTrace}");
+            MessageBoxHelper.ShowError($"An unexpected error occurred: {ex.Message}");
         }
         finally
         {
             CompressVideoButton.IsEnabled = true;
             CompressVideoButton.Content = "Compress MP4 Video";
-            
+            CompressionProgressBar.Value = 0;
+        
             cancellationTokenSource?.Dispose();
             cancellationTokenSource = null;
         }

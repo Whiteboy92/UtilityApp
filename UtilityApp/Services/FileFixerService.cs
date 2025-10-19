@@ -3,7 +3,6 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Collections.Concurrent;
 using UtilityApp.Models;
-using TagLib;
 
 namespace UtilityApp.Services;
 
@@ -12,7 +11,7 @@ public class FileFixerService
     private const string PlaylistFolder = @"C:\Whiteboy\Playlist";
     private const string ReferenceFolder = @"C:\Whiteboy\Admin\Music Mp3";
     
-    private readonly UtilityApp.Utils.AppSettings appSettings;
+    private readonly Utils.AppSettings appSettings;
     
     private static readonly string[] UnwantedPatterns =
     [
@@ -49,11 +48,11 @@ public class FileFixerService
     public event Action<FileOperationProgress>? ProgressChanged;
     public event Action<FileFixResult>? FixingCompleted;
 
-    private HashSet<string> knownArtists = new();
+    private HashSet<string> knownArtists = [];
 
     public FileFixerService()
     {
-        appSettings = UtilityApp.Utils.AppSettings.Load();
+        appSettings = Utils.AppSettings.Load();
     }
 
     public async Task<FileFixResult> FixFilesAsync(CancellationToken cancellationToken = default)
@@ -71,7 +70,7 @@ public class FileFixerService
             {
                 if (!Directory.Exists(PlaylistFolder))
                 {
-                    return Array.Empty<string>();
+                    return [];
                 }
                 return Directory.GetFiles(PlaylistFolder, "*.mp3", SearchOption.TopDirectoryOnly);
             }, cancellationToken);
@@ -206,7 +205,7 @@ public class FileFixerService
                 
                 if (fileName.Contains(" - "))
                 {
-                    var parts = fileName.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                    var parts = fileName.Split([" - "], 2, StringSplitOptions.None);
                     if (parts.Length == 2)
                     {
                         var artist = parts[1].Trim();
@@ -311,7 +310,7 @@ public class FileFixerService
             
             if (fileName.Contains(" - "))
             {
-                var parts = fileName.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                var parts = fileName.Split([" - "], 2, StringSplitOptions.None);
                 if (parts.Length == 2)
                 {
                     var songPart = ToTitleCase(parts[1].Trim());
@@ -365,7 +364,7 @@ public class FileFixerService
                                 var newFileName = $"{songName} - {artistTitleCase}";
                                 var newFilePath = Path.Combine(Path.GetDirectoryName(filePath)!, $"{newFileName}.mp3");
                                 
-                                tag.Performers = new[] { artistTitleCase };
+                                tag.Performers = [artistTitleCase];
                                 tag.Title = songName;
                                 tag.Album = null;
                                 file.Save();
@@ -381,14 +380,14 @@ public class FileFixerService
                         
                         if (fileName.Contains(" - "))
                         {
-                            var parts = fileName.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                            var parts = fileName.Split([" - "], 2, StringSplitOptions.None);
                             if (parts.Length == 2)
                             {
                                 var songName = parts[0].Trim();
                                 var artistName = parts[1].Trim();
                                 
                                 tag.Title = songName;
-                                tag.Performers = new[] { artistName };
+                                tag.Performers = [artistName];
                                 tag.Album = null;
                                 file.Save();
                             }

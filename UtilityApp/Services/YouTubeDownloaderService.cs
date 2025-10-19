@@ -218,7 +218,6 @@ public class YouTubeDownloaderService
             {
                 outputBuilder.AppendLine(e.Data);
                 
-                // Extract song title from various output patterns
                 var destinationMatch = Regex.Match(e.Data, @"\[download\] Destination: (.+?)\.(?:mp3|webm|m4a|opus)");
                 if (destinationMatch.Success)
                 {
