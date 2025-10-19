@@ -1,0 +1,20 @@
+﻿UtilityApp
+1.0.0.0
+
+winexe
+C#
+.cs
+c:\Whiteboy\Cursos Porojects\Utility App\UtilityApp\obj\Debug\net8.0-windows\
+UtilityApp
+none
+false
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+c:\Whiteboy\Cursos Porojects\Utility App\UtilityApp\App.xaml
+6313712113
+
+25680190776
+210-2054952765
+MainWindow.xaml;Views\CustomTitleBar\CustomTitleBar.xaml;Views\HeicConverter\HeicConverterView.xaml;Views\MoveFixedFiles\MoveFixedFilesView.xaml;Views\VideoCompressor\VideoCompressorView.xaml;Views\YouTubeDownloader\YouTubeDownloaderView.xaml;
+
+True
+
