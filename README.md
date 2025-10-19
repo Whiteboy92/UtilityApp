@@ -125,14 +125,6 @@ dotnet run
 - **TagLibSharp** - Audio metadata editing
 - **yt-dlp.exe** - YouTube downloading tool (included in Tools folder)
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is provided as-is for personal use.
-
 ## Notes
 
 - Some features use hardcoded paths that may need adjustment for your system
@@ -155,8 +147,3 @@ This project is provided as-is for personal use.
 - Compression time depends on video file size and complexity
 - Ensure sufficient disk space is available
 - Close other resource-intensive applications
-
-## Support
-
-For issues, questions, or suggestions, please open an issue on GitHub.
-
